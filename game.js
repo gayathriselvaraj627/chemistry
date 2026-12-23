@@ -747,6 +747,14 @@
           card.classList.add("is-matched");
           card.disabled = true;
           selectedSymbol = null;
+
+          score += 50;
+          bestScore = Math.max(bestScore, score);
+
+          setTimeout(() => {
+            if (symbolCard) symbolCard.remove();
+            card.remove();
+          }, 420);
         } else {
           card.classList.add("is-wrong");
           setTimeout(() => card.classList.remove("is-wrong"), 450);
