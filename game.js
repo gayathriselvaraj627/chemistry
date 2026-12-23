@@ -30,6 +30,7 @@
   let gameState = STATE.START;
   let score = 0;
   let bestScore = 0;
+  let completedMatches = 0;
   let lives = 3;
   let combo = 0;
   let level = 1;
@@ -417,10 +418,14 @@
     ctx.textAlign = "left";
     ctx.fillText("REACTION CHAMBER", CHAMBER.x, 40);
 
-    // Score, Level, Combo, Lives
+    // Score, Matches, Level, Combo
     ctx.fillStyle = "#e6f4f1";
     ctx.textAlign = "center";
-    ctx.fillText(`SCORE: ${score}   |   LEVEL: ${level}   |   COMBO: x${combo}`, W / 2 + 20, 40);
+    ctx.fillText(
+      `SCORE: ${score}  |  MATCHES: ${completedMatches}  |  LVL: ${level}  |  COMBO: x${combo}`,
+      W / 2 + 20,
+      40
+    );
 
     ctx.textAlign = "right";
     ctx.fillStyle = lives > 1 ? "#00d2ff" : "#ff4b5c";
@@ -753,7 +758,9 @@
           selectedSymbol = null;
 
           score += 50;
+          completedMatches += 1;
           bestScore = Math.max(bestScore, score);
+          render();
           if (matchHintEl) matchHintEl.textContent = "";
 
           setTimeout(() => {
@@ -798,9 +805,11 @@
   if (resetCardsBtn) {
     resetCardsBtn.addEventListener("click", () => {
       selectedSymbol = null;
+      completedMatches = 0;
       if (matchHintEl) matchHintEl.textContent = "";
       renderElementCards();
       renderPropertyCards();
+      render();
     });
   }
 
