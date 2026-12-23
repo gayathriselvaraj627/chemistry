@@ -70,13 +70,63 @@
     { x: 450, y: 310, r: 80, rot: 0.1 }
   ];
 
-  // Falling elements
+  // Defined elements with names, symbols, atomic numbers, and basic properties
   const ELEMENTS = [
-    { symbol: "H", name: "Hydrogen", color: "#38ef7d", points: 10, hazard: false },
-    { symbol: "O", name: "Oxygen", color: "#00d2ff", points: 15, hazard: false },
-    { symbol: "C", name: "Carbon", color: "#f9d423", points: 20, hazard: false },
-    { symbol: "N", name: "Nitrogen", color: "#a18cd1", points: 25, hazard: false },
-    { symbol: "☣", name: "Toxic", color: "#ff4b5c", points: 0, hazard: true }
+    {
+      name: "Hydrogen",
+      symbol: "H",
+      atomicNumber: 1,
+      atomicMass: 1.008,
+      category: "Nonmetal",
+      state: "Gas",
+      color: "#38ef7d",
+      points: 10,
+      hazard: false
+    },
+    {
+      name: "Oxygen",
+      symbol: "O",
+      atomicNumber: 8,
+      atomicMass: 15.999,
+      category: "Nonmetal",
+      state: "Gas",
+      color: "#00d2ff",
+      points: 15,
+      hazard: false
+    },
+    {
+      name: "Carbon",
+      symbol: "C",
+      atomicNumber: 6,
+      atomicMass: 12.011,
+      category: "Nonmetal",
+      state: "Solid",
+      color: "#f9d423",
+      points: 20,
+      hazard: false
+    },
+    {
+      name: "Sodium",
+      symbol: "Na",
+      atomicNumber: 11,
+      atomicMass: 22.99,
+      category: "Alkali Metal",
+      state: "Solid",
+      color: "#ff9f43",
+      points: 25,
+      hazard: false
+    },
+    {
+      name: "Toxic",
+      symbol: "☣",
+      atomicNumber: null,
+      atomicMass: null,
+      category: "Hazard",
+      state: "Unstable",
+      color: "#ff4b5c",
+      points: 0,
+      hazard: true
+    }
   ];
 
   let particles = [];
