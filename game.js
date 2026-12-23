@@ -704,6 +704,19 @@
     });
   }
 
+  function validateElementMatch(selectedSym, targetSym) {
+    const selectedEl = ELEMENTS.find((el) => !el.hazard && el.symbol === selectedSym);
+    const targetEl = ELEMENTS.find((el) => !el.hazard && el.symbol === targetSym);
+    if (!selectedEl || !targetEl) return false;
+
+    return (
+      selectedEl.symbol === targetEl.symbol &&
+      selectedEl.name === targetEl.name &&
+      selectedEl.atomicNumber === targetEl.atomicNumber &&
+      selectedEl.category === targetEl.category
+    );
+  }
+
   function renderPropertyCards() {
     if (!propertyCardsContainer) return;
     const shuffled = shuffleArray(ELEMENTS.filter((el) => !el.hazard));
@@ -722,7 +735,7 @@
       card.addEventListener("click", () => {
         if (!selectedSymbol || card.classList.contains("is-matched")) return;
 
-        if (card.dataset.symbol === selectedSymbol) {
+        if (validateElementMatch(selectedSymbol, card.dataset.symbol)) {
           const symbolCard = elementCardsContainer.querySelector(
             `.element-card[data-symbol="${selectedSymbol}"]`
           );
