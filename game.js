@@ -4,6 +4,7 @@
   const elementCardsContainer = document.getElementById("elementCards");
   const propertyCardsContainer = document.getElementById("propertyCards");
   const matchHintEl = document.getElementById("matchHint");
+  const resetCardsBtn = document.getElementById("resetCardsBtn");
 
   const W = canvas.width;
   const H = canvas.height;
@@ -756,6 +757,13 @@
           setTimeout(() => {
             if (symbolCard) symbolCard.remove();
             card.remove();
+            if (
+              matchHintEl &&
+              elementCardsContainer.querySelectorAll(".element-card").length === 0
+            ) {
+              matchHintEl.textContent =
+                "Great job! All elements matched. Click Reset Cards to practice again.";
+            }
           }, 420);
         } else {
           const symbolCard = elementCardsContainer.querySelector(
@@ -782,6 +790,15 @@
       });
 
       propertyCardsContainer.appendChild(card);
+    });
+  }
+
+  if (resetCardsBtn) {
+    resetCardsBtn.addEventListener("click", () => {
+      selectedSymbol = null;
+      if (matchHintEl) matchHintEl.textContent = "";
+      renderElementCards();
+      renderPropertyCards();
     });
   }
 

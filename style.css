@@ -64,13 +64,11 @@ body {
 }
 
 .element-card:hover {
-  transform: translateY(-3px);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), 0 0 16px var(--el-glow);
   background: rgba(14, 36, 54, 0.95);
 }
 
 .element-card.is-selected {
-  transform: translateY(-4px) scale(1.02);
   border-color: #ffffff;
   box-shadow:
     0 0 0 2px var(--el-color),
@@ -138,7 +136,6 @@ body {
 }
 
 .property-card:hover:not(:disabled) {
-  transform: translateY(-2px);
   border-color: #00d2ff;
   box-shadow: 0 6px 18px rgba(0, 210, 255, 0.22);
 }
@@ -178,4 +175,36 @@ body {
   font-weight: 600;
   color: #ffd166;
   text-align: center;
+}
+
+.practice-header {
+  width: min(900px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.practice-badge {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #38ef7d;
+  letter-spacing: 0.03em;
+}
+
+.reset-cards-btn {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 239, 125, 0.45);
+  background: rgba(10, 27, 40, 0.9);
+  color: #e6f4f1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.reset-cards-btn:hover {
+  border-color: #38ef7d;
+  background: rgba(17, 153, 142, 0.25);
 }
