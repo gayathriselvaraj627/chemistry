@@ -5,6 +5,7 @@
   const propertyCardsContainer = document.getElementById("propertyCards");
   const matchHintEl = document.getElementById("matchHint");
   const resetCardsBtn = document.getElementById("resetCardsBtn");
+  const restartLevelBtn = document.getElementById("restartLevelBtn");
 
   const W = canvas.width;
   const H = canvas.height;
@@ -34,6 +35,7 @@
   let bestScore = 0;
   let completedMatches = 0;
   let level2Unlocked = false;
+  let level2StartScore = 0;
   let level2TimeLeft = 30;
   let level2TimerActive = false;
   let lives = 3;
@@ -199,6 +201,54 @@
   let floatingTexts = [];
   let fallingAtoms = [];
 
+  function resetBlockerPositions() {
+    const blockers = document.querySelectorAll(".card-blocker");
+    blockers.forEach((blocker) => {
+      blocker.style.animation = "none";
+      void blocker.offsetWidth;
+      blocker.style.animation = "";
+    });
+  }
+
+  function restartCurrentLevel() {
+    selectedSymbol = null;
+    completedMatches = 0;
+    gameOverReason = null;
+    lives = 3;
+    combo = 0;
+    spawnTimer = 0.4;
+    fallingAtoms = [];
+    particles = [];
+    floatingTexts = [];
+    paddle.x = W / 2 - paddle.w / 2;
+
+    if (level2Unlocked) {
+      score = level2StartScore;
+      level = 2;
+      level2TimeLeft = 30;
+      level2TimerActive = true;
+      if (matchHintEl) {
+        matchHintEl.textContent = "Level 2 restarted! Match Fe, Cl, K, and Mg.";
+      }
+    } else {
+      score = 0;
+      level = 1;
+      level2TimeLeft = 30;
+      level2TimerActive = false;
+      if (matchHintEl) {
+        matchHintEl.textContent = "Level 1 restarted!";
+      }
+    }
+
+    if (gameState !== STATE.START) {
+      gameState = STATE.PLAYING;
+    }
+
+    resetBlockerPositions();
+    renderElementCards();
+    renderPropertyCards();
+    render();
+  }
   function resetGame() {
     score = 0;
     lives = 3;
@@ -207,6 +257,7 @@
     spawnTimer = 0.4;
     gameOverReason = null;
     level2Unlocked = false;
+    level2StartScore = 0;
     level2TimerActive = false;
     level2TimeLeft = 30;
     completedMatches = 0;
@@ -216,6 +267,7 @@
     floatingTexts = [];
     paddle.x = W / 2 - paddle.w / 2;
     if (matchHintEl) matchHintEl.textContent = "";
+    resetBlockerPositions();
     renderElementCards();
     renderPropertyCards();
   }
@@ -906,6 +958,7 @@
           const totalPairs = getActiveCardElements().length;
           if (completedMatches >= totalPairs && !level2Unlocked) {
             level2Unlocked = true;
+            level2StartScore = score;
             if (level < 2) level = 2;
             if (matchHintEl) {
               matchHintEl.textContent =
@@ -966,6 +1019,10 @@
 
       propertyCardsContainer.appendChild(card);
     });
+  }
+
+  if (restartLevelBtn) {
+    restartLevelBtn.addEventListener("click", restartCurrentLevel);
   }
 
   if (resetCardsBtn) {
