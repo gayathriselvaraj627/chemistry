@@ -32,6 +32,8 @@
   let bestScore = 0;
   let completedMatches = 0;
   let level2Unlocked = false;
+  let level2TimeLeft = 45;
+  let level2TimerActive = false;
   let lives = 3;
   let combo = 0;
   let level = 1;
@@ -269,6 +271,18 @@
       }
     }
 
+    if (level2TimerActive) {
+      level2TimeLeft = Math.max(0, level2TimeLeft - dt);
+      if (level2TimeLeft <= 0) {
+        level2TimerActive = false;
+        bestScore = Math.max(bestScore, score);
+        gameState = STATE.GAMEOVER;
+        if (matchHintEl) {
+          matchHintEl.textContent = "Time's up! Click Reset Cards to try Level 2 again.";
+        }
+      }
+    }
+
     if (gameState !== STATE.PLAYING) return;
 
     // Paddle movement
@@ -481,8 +495,15 @@
     );
 
     ctx.textAlign = "right";
-    ctx.fillStyle = lives > 1 ? "#00d2ff" : "#ff4b5c";
-    ctx.fillText(`STABILITY: ${"● ".repeat(lives).trim()}`, CHAMBER.right, 40);
+    if (level2Unlocked) {
+      const secs = Math.ceil(level2TimeLeft);
+      const isLowTime = secs <= 10;
+      ctx.fillStyle = isLowTime ? "#ff4b5c" : "#00d2ff";
+      ctx.fillText(isLowTime ? `⚠ TIME: ${secs}s` : `TIME: ${secs}s`, CHAMBER.right, 40);
+    } else {
+      ctx.fillStyle = lives > 1 ? "#00d2ff" : "#ff4b5c";
+      ctx.fillText(`STABILITY: ${"● ".repeat(lives).trim()}`, CHAMBER.right, 40);
+    }
     ctx.restore();
   }
 
@@ -867,6 +888,8 @@
             render();
             setTimeout(() => {
               completedMatches = 0;
+              level2TimeLeft = 45;
+              level2TimerActive = true;
               renderElementCards();
               renderPropertyCards();
               if (matchHintEl) {
@@ -913,6 +936,10 @@
     resetCardsBtn.addEventListener("click", () => {
       selectedSymbol = null;
       completedMatches = 0;
+      if (level2Unlocked) {
+        level2TimeLeft = 45;
+        level2TimerActive = true;
+      }
       if (matchHintEl) matchHintEl.textContent = "";
       renderElementCards();
       renderPropertyCards();
