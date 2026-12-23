@@ -3,6 +3,7 @@
   const ctx = canvas.getContext("2d");
   const elementCardsContainer = document.getElementById("elementCards");
   const propertyCardsContainer = document.getElementById("propertyCards");
+  const matchHintEl = document.getElementById("matchHint");
 
   const W = canvas.width;
   const H = canvas.height;
@@ -750,14 +751,33 @@
 
           score += 50;
           bestScore = Math.max(bestScore, score);
+          if (matchHintEl) matchHintEl.textContent = "";
 
           setTimeout(() => {
             if (symbolCard) symbolCard.remove();
             card.remove();
           }, 420);
         } else {
+          const symbolCard = elementCardsContainer.querySelector(
+            `.element-card[data-symbol="${selectedSymbol}"]`
+          );
+          const selectedEl = ELEMENTS.find((e) => !e.hazard && e.symbol === selectedSymbol);
+
+          if (symbolCard) {
+            symbolCard.classList.remove("is-selected");
+            symbolCard.classList.add("is-wrong");
+          }
           card.classList.add("is-wrong");
-          setTimeout(() => card.classList.remove("is-wrong"), 450);
+
+          if (matchHintEl && selectedEl) {
+            matchHintEl.textContent = `Try again! ${selectedEl.name} (${selectedEl.symbol}, #${selectedEl.atomicNumber}) is a ${selectedEl.category} (${selectedEl.state}).`;
+          }
+
+          selectedSymbol = null;
+          setTimeout(() => {
+            if (symbolCard) symbolCard.classList.remove("is-wrong");
+            card.classList.remove("is-wrong");
+          }, 500);
         }
       });
 

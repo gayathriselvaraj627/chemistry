@@ -164,7 +164,18 @@ body {
   cursor: default;
 }
 
+.element-card.is-wrong,
 .property-card.is-wrong {
   border-color: #ff4b5c;
-  box-shadow: 0 0 14px rgba(255, 75, 92, 0.45);
+  background: rgba(255, 75, 92, 0.16);
+  box-shadow: 0 0 16px rgba(255, 75, 92, 0.5);
+}
+
+.match-hint {
+  width: min(900px, calc(100vw - 32px));
+  min-height: 22px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffd166;
+  text-align: center;
 }
