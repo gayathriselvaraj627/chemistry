@@ -139,6 +139,58 @@
     }
   ];
 
+  // Level 2: More challenging elements & property combinations
+  const LEVEL2_ELEMENTS = [
+    {
+      name: "Iron",
+      symbol: "Fe",
+      atomicNumber: 26,
+      atomicMass: 55.845,
+      category: "Transition Metal",
+      state: "Solid",
+      description: "Magnetic metal essential for hemoglobin in blood.",
+      color: "#e17055",
+      points: 30,
+      hazard: false
+    },
+    {
+      name: "Chlorine",
+      symbol: "Cl",
+      atomicNumber: 17,
+      atomicMass: 35.45,
+      category: "Halogen",
+      state: "Gas",
+      description: "Reactive yellow-green gas used to purify water.",
+      color: "#00cec9",
+      points: 30,
+      hazard: false
+    },
+    {
+      name: "Potassium",
+      symbol: "K",
+      atomicNumber: 19,
+      atomicMass: 39.098,
+      category: "Alkali Metal",
+      state: "Solid",
+      description: "Vital electrolyte; reacts vigorously with water.",
+      color: "#fd79a8",
+      points: 35,
+      hazard: false
+    },
+    {
+      name: "Magnesium",
+      symbol: "Mg",
+      atomicNumber: 12,
+      atomicMass: 24.305,
+      category: "Alkaline Earth",
+      state: "Solid",
+      description: "Lightweight metal that burns with a bright white flame.",
+      color: "#74b9ff",
+      points: 35,
+      hazard: false
+    }
+  ];
+
   let particles = [];
   let floatingTexts = [];
   let fallingAtoms = [];
@@ -675,7 +727,8 @@
 
   function renderElementCards() {
     if (!elementCardsContainer) return;
-    const playableElements = ELEMENTS.filter((el) => !el.hazard);
+    const playableElements = getActiveCardElements();
+    elementCardsContainer.classList.toggle("is-level2", level2Unlocked);
 
     elementCardsContainer.innerHTML = "";
     playableElements.forEach((el) => {
@@ -714,9 +767,16 @@
     });
   }
 
+  function getActiveCardElements() {
+    return level2Unlocked
+      ? LEVEL2_ELEMENTS
+      : ELEMENTS.filter((el) => !el.hazard);
+  }
+
   function validateElementMatch(selectedSym, targetSym) {
-    const selectedEl = ELEMENTS.find((el) => !el.hazard && el.symbol === selectedSym);
-    const targetEl = ELEMENTS.find((el) => !el.hazard && el.symbol === targetSym);
+    const activeElements = getActiveCardElements();
+    const selectedEl = activeElements.find((el) => el.symbol === selectedSym);
+    const targetEl = activeElements.find((el) => el.symbol === targetSym);
     if (!selectedEl || !targetEl) return false;
 
     return (
@@ -729,7 +789,8 @@
 
   function renderPropertyCards() {
     if (!propertyCardsContainer) return;
-    const shuffled = shuffleArray(ELEMENTS.filter((el) => !el.hazard));
+    const shuffled = shuffleArray(getActiveCardElements());
+    propertyCardsContainer.classList.toggle("is-level2", level2Unlocked);
 
     propertyCardsContainer.innerHTML = "";
     shuffled.forEach((el) => {
@@ -764,15 +825,25 @@
           render();
           if (matchHintEl) matchHintEl.textContent = "";
 
-          const totalPairs = ELEMENTS.filter((el) => !el.hazard).length;
-          if (completedMatches >= totalPairs) {
+          const totalPairs = getActiveCardElements().length;
+          if (completedMatches >= totalPairs && !level2Unlocked) {
             level2Unlocked = true;
             if (level < 2) level = 2;
             if (matchHintEl) {
               matchHintEl.textContent =
-                "Level 1 Complete! All pairs matched — Level 2 Unlocked!";
+                "Level 1 Complete! Unlocking Level 2: Challenging Elements...";
             }
             render();
+            setTimeout(() => {
+              completedMatches = 0;
+              renderElementCards();
+              renderPropertyCards();
+              if (matchHintEl) {
+                matchHintEl.textContent =
+                  "Level 2: Match Fe, Cl, K, and Mg with their properties!";
+              }
+              render();
+            }, 900);
           }
 
           setTimeout(() => {

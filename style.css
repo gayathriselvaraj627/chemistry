@@ -208,3 +208,33 @@ body {
   border-color: #38ef7d;
   background: rgba(17, 153, 142, 0.25);
 }
+
+.element-cards.is-level2,
+.property-cards.is-level2 {
+  gap: 18px 24px;
+}
+
+@keyframes cardDrift {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.element-cards.is-level2 .element-card,
+.property-cards.is-level2 .property-card {
+  animation: cardDrift 2.8s ease-in-out infinite;
+}
+
+.element-cards.is-level2 .element-card:nth-child(even),
+.property-cards.is-level2 .property-card:nth-child(odd) {
+  animation-delay: 1.4s;
+}
+
+.element-cards.is-level2 .element-card:hover,
+.property-cards.is-level2 .property-card:hover {
+  animation-play-state: paused;
+}
