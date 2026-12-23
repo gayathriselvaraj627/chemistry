@@ -1,6 +1,7 @@
 (() => {
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
+  const elementCardsContainer = document.getElementById("elementCards");
 
   const W = canvas.width;
   const H = canvas.height;
@@ -635,5 +636,43 @@
     }
   });
 
+  function renderElementCards() {
+    if (!elementCardsContainer) return;
+    const playableElements = ELEMENTS.filter((el) => !el.hazard);
+
+    elementCardsContainer.innerHTML = "";
+    playableElements.forEach((el) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "element-card";
+      card.style.setProperty("--el-color", el.color);
+      card.style.setProperty("--el-glow", `${el.color}55`);
+      card.setAttribute("aria-pressed", "false");
+      card.innerHTML = `
+        <div class="element-card__top">
+          <span class="element-card__symbol">${el.symbol}</span>
+          <span class="element-card__number">#${el.atomicNumber}</span>
+        </div>
+        <div class="element-card__name">${el.name}</div>
+        <div class="element-card__props">${el.category} • ${el.state} • ${el.atomicMass} u</div>
+      `;
+
+      card.addEventListener("click", () => {
+        const wasSelected = card.classList.contains("is-selected");
+        elementCardsContainer.querySelectorAll(".element-card").forEach((c) => {
+          c.classList.remove("is-selected");
+          c.setAttribute("aria-pressed", "false");
+        });
+        if (!wasSelected) {
+          card.classList.add("is-selected");
+          card.setAttribute("aria-pressed", "true");
+        }
+      });
+
+      elementCardsContainer.appendChild(card);
+    });
+  }
+
+  renderElementCards();
   requestAnimationFrame(loop);
 })();
