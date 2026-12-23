@@ -624,6 +624,17 @@
     pointerX = pos.x;
   });
 
+  canvas.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches.length > 0) {
+        const pos = getCanvasCoords(e.touches[0].clientX, e.touches[0].clientY);
+        pointerX = pos.x;
+      }
+    },
+    { passive: true }
+  );
+
   canvas.addEventListener("mouseleave", () => {
     pointerX = null;
   });

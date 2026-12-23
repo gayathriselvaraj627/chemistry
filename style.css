@@ -57,6 +57,7 @@ body {
   border: 2px solid var(--el-color);
   color: #e6f4f1;
   cursor: pointer;
+  touch-action: manipulation;
   text-align: left;
   transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
@@ -69,8 +70,13 @@ body {
 }
 
 .element-card.is-selected {
-  box-shadow: 0 0 0 2px #ffffff, 0 0 22px var(--el-glow);
-  background: rgba(16, 42, 62, 0.98);
+  transform: translateY(-4px) scale(1.02);
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 2px var(--el-color),
+    0 10px 24px rgba(0, 0, 0, 0.55),
+    0 0 24px var(--el-glow);
+  background: rgba(18, 48, 70, 0.98);
 }
 
 .element-card__top {
@@ -126,6 +132,7 @@ body {
   border: 2px solid rgba(0, 210, 255, 0.35);
   color: #d9eeec;
   cursor: pointer;
+  touch-action: manipulation;
   text-align: left;
   transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
