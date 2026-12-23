@@ -238,3 +238,55 @@ body {
 .property-cards.is-level2 .property-card:hover {
   animation-play-state: paused;
 }
+
+.game-shell {
+  position: relative;
+}
+
+.card-blocker-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.card-blocker {
+  position: fixed;
+  width: 92px;
+  height: 58px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255, 75, 92, 0.38), rgba(255, 159, 67, 0.28));
+  border: 2px solid rgba(255, 75, 92, 0.85);
+  box-shadow: 0 0 18px rgba(255, 75, 92, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.card-blocker--top {
+  bottom: 138px;
+  left: 10%;
+  animation: blockerSweep 4.6s ease-in-out infinite alternate;
+}
+
+.card-blocker--bottom {
+  bottom: 54px;
+  right: 10%;
+  animation: blockerSweepReverse 5.2s ease-in-out infinite alternate;
+}
+
+@keyframes blockerSweep {
+  0% {
+    left: 12%;
+  }
+  100% {
+    left: 78%;
+  }
+}
+
+@keyframes blockerSweepReverse {
+  0% {
+    right: 12%;
+  }
+  100% {
+    right: 78%;
+  }
+}

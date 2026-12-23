@@ -725,6 +725,21 @@
     return arr;
   }
 
+  function isCardObstructed(card) {
+    const cardRect = card.getBoundingClientRect();
+    const blockers = document.querySelectorAll(".card-blocker");
+    for (const blocker of blockers) {
+      const bRect = blocker.getBoundingClientRect();
+      const overlaps =
+        cardRect.left < bRect.right &&
+        cardRect.right > bRect.left &&
+        cardRect.top < bRect.bottom &&
+        cardRect.bottom > bRect.top;
+      if (overlaps) return true;
+    }
+    return false;
+  }
+
   function renderElementCards() {
     if (!elementCardsContainer) return;
     const playableElements = getActiveCardElements();
@@ -749,6 +764,14 @@
 
       card.addEventListener("click", () => {
         if (card.classList.contains("is-matched")) return;
+        if (isCardObstructed(card)) {
+          card.classList.add("is-wrong");
+          if (matchHintEl) {
+            matchHintEl.textContent = "Blocked! Wait for the moving barrier to pass.";
+          }
+          setTimeout(() => card.classList.remove("is-wrong"), 400);
+          return;
+        }
         const wasSelected = card.classList.contains("is-selected");
         elementCardsContainer.querySelectorAll(".element-card").forEach((c) => {
           c.classList.remove("is-selected");
@@ -805,6 +828,14 @@
 
       card.addEventListener("click", () => {
         if (!selectedSymbol || card.classList.contains("is-matched")) return;
+        if (isCardObstructed(card)) {
+          card.classList.add("is-wrong");
+          if (matchHintEl) {
+            matchHintEl.textContent = "Blocked! Wait for the moving barrier to pass.";
+          }
+          setTimeout(() => card.classList.remove("is-wrong"), 400);
+          return;
+        }
 
         if (validateElementMatch(selectedSymbol, card.dataset.symbol)) {
           const symbolCard = elementCardsContainer.querySelector(
