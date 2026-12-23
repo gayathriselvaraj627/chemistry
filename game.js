@@ -32,7 +32,7 @@
   let bestScore = 0;
   let completedMatches = 0;
   let level2Unlocked = false;
-  let level2TimeLeft = 45;
+  let level2TimeLeft = 30;
   let level2TimerActive = false;
   let lives = 3;
   let combo = 0;
@@ -222,7 +222,7 @@
 
     const r = 20;
     const x = CHAMBER.x + r + 10 + Math.random() * (CHAMBER.w - (r + 10) * 2);
-    const speed = 150 + level * 22 + Math.random() * 70;
+    const speed = 175 + level * 26 + Math.random() * 75;
 
     fallingAtoms.push({
       x,
@@ -301,7 +301,7 @@
     spawnTimer -= dt;
     if (spawnTimer <= 0) {
       spawnAtom();
-      spawnTimer = Math.max(0.35, 1.05 - level * 0.07);
+      spawnTimer = Math.max(0.28, 0.92 - level * 0.08);
     }
 
     // Update falling atoms
@@ -888,7 +888,7 @@
             render();
             setTimeout(() => {
               completedMatches = 0;
-              level2TimeLeft = 45;
+              level2TimeLeft = 30;
               level2TimerActive = true;
               renderElementCards();
               renderPropertyCards();
@@ -908,7 +908,9 @@
           const symbolCard = elementCardsContainer.querySelector(
             `.element-card[data-symbol="${selectedSymbol}"]`
           );
-          const selectedEl = ELEMENTS.find((e) => !e.hazard && e.symbol === selectedSymbol);
+          const selectedEl = getActiveCardElements().find(
+            (e) => e.symbol === selectedSymbol
+          );
 
           if (symbolCard) {
             symbolCard.classList.remove("is-selected");
@@ -937,7 +939,7 @@
       selectedSymbol = null;
       completedMatches = 0;
       if (level2Unlocked) {
-        level2TimeLeft = 45;
+        level2TimeLeft = 30;
         level2TimerActive = true;
       }
       if (matchHintEl) matchHintEl.textContent = "";

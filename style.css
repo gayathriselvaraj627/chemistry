@@ -264,13 +264,13 @@ body {
 .card-blocker--top {
   bottom: 138px;
   left: 10%;
-  animation: blockerSweep 4.6s ease-in-out infinite alternate;
+  animation: blockerSweep 2.6s ease-in-out infinite alternate;
 }
 
 .card-blocker--bottom {
   bottom: 54px;
   right: 10%;
-  animation: blockerSweepReverse 5.2s ease-in-out infinite alternate;
+  animation: blockerSweepReverse 2.9s ease-in-out infinite alternate;
 }
 
 @keyframes blockerSweep {
