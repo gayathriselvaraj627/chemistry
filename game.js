@@ -24,10 +24,12 @@
   const STATE = {
     START: "start",
     PLAYING: "playing",
-    GAMEOVER: "gameover"
+    GAMEOVER: "gameover",
+    VICTORY: "victory"
   };
 
   let gameState = STATE.START;
+  let gameOverReason = null;
   let score = 0;
   let bestScore = 0;
   let completedMatches = 0;
@@ -203,10 +205,19 @@
     combo = 0;
     level = 1;
     spawnTimer = 0.4;
+    gameOverReason = null;
+    level2Unlocked = false;
+    level2TimerActive = false;
+    level2TimeLeft = 30;
+    completedMatches = 0;
+    selectedSymbol = null;
     fallingAtoms = [];
     particles = [];
     floatingTexts = [];
     paddle.x = W / 2 - paddle.w / 2;
+    if (matchHintEl) matchHintEl.textContent = "";
+    renderElementCards();
+    renderPropertyCards();
   }
 
   function startGame() {
@@ -276,9 +287,10 @@
       if (level2TimeLeft <= 0) {
         level2TimerActive = false;
         bestScore = Math.max(bestScore, score);
+        gameOverReason = "timeout";
         gameState = STATE.GAMEOVER;
         if (matchHintEl) {
-          matchHintEl.textContent = "Time's up! Click Reset Cards to try Level 2 again.";
+          matchHintEl.textContent = "Time's up! Click Reset Cards or Run Again to retry.";
         }
       }
     }
@@ -655,12 +667,26 @@
         ],
         "START LEVEL 1"
       );
-    } else if (gameState === STATE.GAMEOVER) {
+    } else if (gameState === STATE.VICTORY) {
       drawOverlayCard(
-        "CHAMBER UNSTABLE",
+        "VICTORY! CHAMBER STABILIZED",
         [
+          "All Level 2 elements matched in time!",
           `Final Score: ${score}   |   Best Score: ${bestScore}`,
-          `Reached Level ${level}`,
+          `Time Remaining: ${Math.ceil(level2TimeLeft)}s`,
+          "Press Space, Enter, or click below to play again."
+        ],
+        "PLAY AGAIN"
+      );
+    } else if (gameState === STATE.GAMEOVER) {
+      const isTimeout = gameOverReason === "timeout";
+      drawOverlayCard(
+        isTimeout ? "TIME'S UP — YOU LOSE" : "CHAMBER UNSTABLE",
+        [
+          isTimeout
+            ? "The Level 2 countdown reached zero before all matches were completed."
+            : `Reached Level ${level}`,
+          `Final Score: ${score}   |   Best Score: ${bestScore}`,
           "Press Space, Enter, or click below to retry."
         ],
         "RUN AGAIN"
@@ -898,6 +924,14 @@
               }
               render();
             }, 900);
+          } else if (completedMatches >= totalPairs && level2Unlocked) {
+            level2TimerActive = false;
+            bestScore = Math.max(bestScore, score);
+            gameState = STATE.VICTORY;
+            if (matchHintEl) {
+              matchHintEl.textContent = "Victory! All Level 2 elements matched!";
+            }
+            render();
           }
 
           setTimeout(() => {
