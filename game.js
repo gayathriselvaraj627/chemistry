@@ -6,6 +6,7 @@
   const matchHintEl = document.getElementById("matchHint");
   const resetCardsBtn = document.getElementById("resetCardsBtn");
   const restartLevelBtn = document.getElementById("restartLevelBtn");
+  const practiceBadgeEl = document.querySelector(".practice-badge");
 
   const W = canvas.width;
   const H = canvas.height;
@@ -201,6 +202,13 @@
   let floatingTexts = [];
   let fallingAtoms = [];
 
+  function updateModeBadge() {
+    if (!practiceBadgeEl) return;
+    practiceBadgeEl.textContent = level2Unlocked
+      ? "Level 2 — 30s Timed Challenge"
+      : "Level 1 — Practice Mode";
+  }
+
   function resetBlockerPositions() {
     const blockers = document.querySelectorAll(".card-blocker");
     blockers.forEach((blocker) => {
@@ -245,6 +253,7 @@
     }
 
     resetBlockerPositions();
+    updateModeBadge();
     renderElementCards();
     renderPropertyCards();
     render();
@@ -969,6 +978,7 @@
               completedMatches = 0;
               level2TimeLeft = 30;
               level2TimerActive = true;
+              updateModeBadge();
               renderElementCards();
               renderPropertyCards();
               if (matchHintEl) {

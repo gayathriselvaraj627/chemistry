@@ -161,11 +161,18 @@ body {
   cursor: default;
 }
 
+@keyframes cardShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
 .element-card.is-wrong,
 .property-card.is-wrong {
   border-color: #ff4b5c;
   background: rgba(255, 75, 92, 0.16);
   box-shadow: 0 0 16px rgba(255, 75, 92, 0.5);
+  animation: cardShake 0.28s ease-in-out;
 }
 
 .match-hint {
