@@ -31,6 +31,7 @@
   let score = 0;
   let bestScore = 0;
   let completedMatches = 0;
+  let level2Unlocked = false;
   let lives = 3;
   let combo = 0;
   let level = 1;
@@ -763,16 +764,20 @@
           render();
           if (matchHintEl) matchHintEl.textContent = "";
 
+          const totalPairs = ELEMENTS.filter((el) => !el.hazard).length;
+          if (completedMatches >= totalPairs) {
+            level2Unlocked = true;
+            if (level < 2) level = 2;
+            if (matchHintEl) {
+              matchHintEl.textContent =
+                "Level 1 Complete! All pairs matched — Level 2 Unlocked!";
+            }
+            render();
+          }
+
           setTimeout(() => {
             if (symbolCard) symbolCard.remove();
             card.remove();
-            if (
-              matchHintEl &&
-              elementCardsContainer.querySelectorAll(".element-card").length === 0
-            ) {
-              matchHintEl.textContent =
-                "Great job! All elements matched. Click Reset Cards to practice again.";
-            }
           }, 420);
         } else {
           const symbolCard = elementCardsContainer.querySelector(
