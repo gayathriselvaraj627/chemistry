@@ -501,8 +501,8 @@
     ctx.fill();
 
     // Center card
-    const cardW = 500;
-    const cardH = 300;
+    const cardW = 580;
+    const cardH = 340;
     const cardX = W / 2 - cardW / 2;
     const cardY = H / 2 - cardH / 2 + 12;
 
@@ -566,13 +566,15 @@
       ctx.restore();
     } else if (gameState === STATE.START) {
       drawOverlayCard(
-        "REACTION CHAMBER",
+        "REACTION CHAMBER — LEVEL 1",
         [
-          "Catch stable elements (H, O, C, N) to synthesize points.",
-          "Avoid toxic hazards (☣) or lose chamber stability.",
-          "Move with ← → / A D keys or your mouse."
+          "1. Catch stable elements (H, O, C, Na) & avoid hazards (☣).",
+          "2. Match symbol cards below with their properties (+50 pts).",
+          "Example Match:  H (Hydrogen)  ↔  Nonmetal • Gas • 1.008 u",
+          "Example Match:  Na (Sodium)  ↔  Alkali Metal • Solid • 22.99 u",
+          "Move with ← → / A D keys, mouse, or touch."
         ],
-        "START EXPERIMENT"
+        "START LEVEL 1"
       );
     } else if (gameState === STATE.GAMEOVER) {
       drawOverlayCard(
