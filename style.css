@@ -28,7 +28,7 @@ body {
 #gameCanvas {
   width: min(900px, calc(100vw - 32px));
   height: auto;
-  max-height: calc(100vh - 150px);
+  max-height: calc(100vh - 260px);
   aspect-ratio: 900 / 620;
   border-radius: 14px;
   box-shadow:
@@ -107,4 +107,57 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.property-cards {
+  width: min(900px, calc(100vw - 32px));
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.property-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(8, 22, 33, 0.9);
+  border: 2px solid rgba(0, 210, 255, 0.35);
+  color: #d9eeec;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.property-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #00d2ff;
+  box-shadow: 0 6px 18px rgba(0, 210, 255, 0.22);
+}
+
+.property-card__meta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #00d2ff;
+  margin-bottom: 4px;
+}
+
+.property-card__desc {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #cfe7e5;
+}
+
+.element-card.is-matched,
+.property-card.is-matched {
+  border-color: #38ef7d;
+  background: rgba(17, 153, 142, 0.22);
+  box-shadow: 0 0 14px rgba(56, 239, 125, 0.28);
+  cursor: default;
+}
+
+.property-card.is-wrong {
+  border-color: #ff4b5c;
+  box-shadow: 0 0 14px rgba(255, 75, 92, 0.45);
 }

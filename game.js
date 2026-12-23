@@ -2,6 +2,7 @@
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
   const elementCardsContainer = document.getElementById("elementCards");
+  const propertyCardsContainer = document.getElementById("propertyCards");
 
   const W = canvas.width;
   const H = canvas.height;
@@ -80,6 +81,7 @@
       atomicMass: 1.008,
       category: "Nonmetal",
       state: "Gas",
+      description: "Lightest element; fuels stars and forms water.",
       color: "#38ef7d",
       points: 10,
       hazard: false
@@ -91,6 +93,7 @@
       atomicMass: 15.999,
       category: "Nonmetal",
       state: "Gas",
+      description: "Essential gas for respiration and combustion.",
       color: "#00d2ff",
       points: 15,
       hazard: false
@@ -102,6 +105,7 @@
       atomicMass: 12.011,
       category: "Nonmetal",
       state: "Solid",
+      description: "Forms the backbone of all organic molecules.",
       color: "#f9d423",
       points: 20,
       hazard: false
@@ -113,6 +117,7 @@
       atomicMass: 22.99,
       category: "Alkali Metal",
       state: "Solid",
+      description: "Soft, reactive alkali metal found in table salt.",
       color: "#ff9f43",
       points: 25,
       hazard: false
@@ -636,6 +641,17 @@
     }
   });
 
+  let selectedSymbol = null;
+
+  function shuffleArray(items) {
+    const arr = [...items];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
   function renderElementCards() {
     if (!elementCardsContainer) return;
     const playableElements = ELEMENTS.filter((el) => !el.hazard);
@@ -645,6 +661,7 @@
       const card = document.createElement("button");
       card.type = "button";
       card.className = "element-card";
+      card.dataset.symbol = el.symbol;
       card.style.setProperty("--el-color", el.color);
       card.style.setProperty("--el-glow", `${el.color}55`);
       card.setAttribute("aria-pressed", "false");
@@ -654,18 +671,21 @@
           <span class="element-card__number">#${el.atomicNumber}</span>
         </div>
         <div class="element-card__name">${el.name}</div>
-        <div class="element-card__props">${el.category} • ${el.state} • ${el.atomicMass} u</div>
       `;
 
       card.addEventListener("click", () => {
+        if (card.classList.contains("is-matched")) return;
         const wasSelected = card.classList.contains("is-selected");
         elementCardsContainer.querySelectorAll(".element-card").forEach((c) => {
           c.classList.remove("is-selected");
           c.setAttribute("aria-pressed", "false");
         });
-        if (!wasSelected) {
+        if (wasSelected) {
+          selectedSymbol = null;
+        } else {
           card.classList.add("is-selected");
           card.setAttribute("aria-pressed", "true");
+          selectedSymbol = el.symbol;
         }
       });
 
@@ -673,6 +693,47 @@
     });
   }
 
+  function renderPropertyCards() {
+    if (!propertyCardsContainer) return;
+    const shuffled = shuffleArray(ELEMENTS.filter((el) => !el.hazard));
+
+    propertyCardsContainer.innerHTML = "";
+    shuffled.forEach((el) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "property-card";
+      card.dataset.symbol = el.symbol;
+      card.innerHTML = `
+        <div class="property-card__meta">${el.category} • ${el.state} • ${el.atomicMass} u</div>
+        <div class="property-card__desc">${el.description}</div>
+      `;
+
+      card.addEventListener("click", () => {
+        if (!selectedSymbol || card.classList.contains("is-matched")) return;
+
+        if (card.dataset.symbol === selectedSymbol) {
+          const symbolCard = elementCardsContainer.querySelector(
+            `.element-card[data-symbol="${selectedSymbol}"]`
+          );
+          if (symbolCard) {
+            symbolCard.classList.remove("is-selected");
+            symbolCard.classList.add("is-matched");
+            symbolCard.disabled = true;
+          }
+          card.classList.add("is-matched");
+          card.disabled = true;
+          selectedSymbol = null;
+        } else {
+          card.classList.add("is-wrong");
+          setTimeout(() => card.classList.remove("is-wrong"), 450);
+        }
+      });
+
+      propertyCardsContainer.appendChild(card);
+    });
+  }
+
   renderElementCards();
+  renderPropertyCards();
   requestAnimationFrame(loop);
 })();
