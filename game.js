@@ -37,13 +37,14 @@
   let completedMatches = 0;
   let level2Unlocked = false;
   let level2StartScore = 0;
-  let level2TimeLeft = 30;
+  let level2TimeLeft = LEVEL2_TIME_LIMIT;
   let level2TimerActive = false;
   let lives = 3;
   let combo = 0;
   let level = 1;
   let lastTime = 0;
   let spawnTimer = 0;
+  const LEVEL2_TIME_LIMIT = 25;
 
   // Input state
   const keys = { left: false, right: false };
@@ -155,7 +156,7 @@
       atomicMass: 55.845,
       category: "Transition Metal",
       state: "Solid",
-      description: "Magnetic metal essential for hemoglobin in blood.",
+      description: "Magnetic transition metal used in steel and hemoglobin.",
       color: "#e17055",
       points: 30,
       hazard: false
@@ -167,7 +168,7 @@
       atomicMass: 35.45,
       category: "Halogen",
       state: "Gas",
-      description: "Reactive yellow-green gas used to purify water.",
+      description: "Yellow-green halogen gas used to disinfect water.",
       color: "#00cec9",
       points: 30,
       hazard: false
@@ -179,7 +180,7 @@
       atomicMass: 39.098,
       category: "Alkali Metal",
       state: "Solid",
-      description: "Vital electrolyte; reacts vigorously with water.",
+      description: "Soft alkali-metal solid and a vital electrolyte.",
       color: "#fd79a8",
       points: 35,
       hazard: false
@@ -191,7 +192,7 @@
       atomicMass: 24.305,
       category: "Alkaline Earth",
       state: "Solid",
-      description: "Lightweight metal that burns with a bright white flame.",
+      description: "Light alkaline-earth metal that burns with a bright white flame.",
       color: "#74b9ff",
       points: 35,
       hazard: false
@@ -205,7 +206,7 @@
   function updateModeBadge() {
     if (!practiceBadgeEl) return;
     practiceBadgeEl.textContent = level2Unlocked
-      ? "Level 2 — 30s Timed Challenge"
+      ? `Level 2 — ${LEVEL2_TIME_LIMIT}s Timed Challenge`
       : "Level 1 — Practice Mode";
   }
 
@@ -233,7 +234,7 @@
     if (level2Unlocked) {
       score = level2StartScore;
       level = 2;
-      level2TimeLeft = 30;
+      level2TimeLeft = LEVEL2_TIME_LIMIT;
       level2TimerActive = true;
       if (matchHintEl) {
         matchHintEl.textContent = "Level 2 restarted! Match Fe, Cl, K, and Mg.";
@@ -241,7 +242,7 @@
     } else {
       score = 0;
       level = 1;
-      level2TimeLeft = 30;
+      level2TimeLeft = LEVEL2_TIME_LIMIT;
       level2TimerActive = false;
       if (matchHintEl) {
         matchHintEl.textContent = "Level 1 restarted!";
@@ -268,7 +269,7 @@
     level2Unlocked = false;
     level2StartScore = 0;
     level2TimerActive = false;
-    level2TimeLeft = 30;
+    level2TimeLeft = LEVEL2_TIME_LIMIT;
     completedMatches = 0;
     selectedSymbol = null;
     fallingAtoms = [];
@@ -976,7 +977,7 @@
             render();
             setTimeout(() => {
               completedMatches = 0;
-              level2TimeLeft = 30;
+              level2TimeLeft = LEVEL2_TIME_LIMIT;
               level2TimerActive = true;
               updateModeBadge();
               renderElementCards();
@@ -1040,7 +1041,7 @@
       selectedSymbol = null;
       completedMatches = 0;
       if (level2Unlocked) {
-        level2TimeLeft = 30;
+        level2TimeLeft = LEVEL2_TIME_LIMIT;
         level2TimerActive = true;
       }
       if (matchHintEl) matchHintEl.textContent = "";
