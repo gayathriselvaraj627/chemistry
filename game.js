@@ -1038,6 +1038,10 @@
 
   if (resetCardsBtn) {
     resetCardsBtn.addEventListener("click", () => {
+      if (gameState === STATE.GAMEOVER || gameState === STATE.VICTORY) {
+        restartCurrentLevel();
+        return;
+      }
       selectedSymbol = null;
       completedMatches = 0;
       if (level2Unlocked) {
