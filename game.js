@@ -872,6 +872,7 @@
       `;
 
       card.addEventListener("click", () => {
+        if (gameState === STATE.GAMEOVER || gameState === STATE.VICTORY) return;
         if (card.classList.contains("is-matched")) return;
         if (isCardObstructed(card)) {
           card.classList.add("is-wrong");
@@ -936,6 +937,7 @@
       `;
 
       card.addEventListener("click", () => {
+        if (gameState === STATE.GAMEOVER || gameState === STATE.VICTORY) return;
         if (!selectedSymbol || card.classList.contains("is-matched")) return;
         if (isCardObstructed(card)) {
           card.classList.add("is-wrong");
