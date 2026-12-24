@@ -257,14 +257,14 @@ body {
 }
 
 .card-blocker-layer {
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 20;
 }
 
 .card-blocker {
-  position: fixed;
+  position: absolute;
   width: 92px;
   height: 58px;
   border-radius: 10px;
@@ -301,5 +301,66 @@ body {
   }
   100% {
     right: 78%;
+  }
+}
+
+@media (max-width: 640px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .game-shell {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 12px 10px 24px;
+  }
+
+  #gameCanvas {
+    width: 100%;
+    max-height: none;
+  }
+
+  .practice-header {
+    flex-wrap: wrap;
+  }
+
+  .element-cards,
+  .property-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .element-card,
+  .property-card {
+    min-height: 88px;
+    padding: 8px 10px;
+  }
+
+  .property-card {
+    min-height: 116px;
+  }
+
+  .card-blocker {
+    width: 58px;
+    height: 40px;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 641px) {
+  body {
+    overflow-y: auto;
+  }
+
+  .game-shell {
+    height: auto;
+    min-height: 100vh;
+    justify-content: flex-start;
   }
 }
