@@ -227,24 +227,24 @@ body {
   gap: 18px 24px;
 }
 
-@keyframes cardDrift {
+@keyframes cardBreath {
   0%,
   100% {
-    transform: translateY(0px);
+    filter: brightness(1);
   }
   50% {
-    transform: translateY(-4px);
+    filter: brightness(1.08);
   }
 }
 
 .element-cards.is-level2 .element-card,
 .property-cards.is-level2 .property-card {
-  animation: cardDrift 2.8s ease-in-out infinite;
+  animation: cardBreath 3.6s ease-in-out infinite;
 }
 
 .element-cards.is-level2 .element-card:nth-child(even),
 .property-cards.is-level2 .property-card:nth-child(odd) {
-  animation-delay: 1.4s;
+  animation-delay: 1.8s;
 }
 
 .element-cards.is-level2 .element-card:hover,

@@ -352,7 +352,7 @@
         gameOverReason = "timeout";
         gameState = STATE.GAMEOVER;
         if (matchHintEl) {
-          matchHintEl.textContent = "Time's up! Click Reset Cards or Run Again to retry.";
+          matchHintEl.textContent = "Time's up! Click Reset Level or Run Again to retry.";
         }
       }
     }
