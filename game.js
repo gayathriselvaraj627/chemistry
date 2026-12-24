@@ -29,6 +29,7 @@
     GAMEOVER: "gameover",
     VICTORY: "victory"
   };
+  const LEVEL2_TIME_LIMIT = 25;
 
   let gameState = STATE.START;
   let gameOverReason = null;
@@ -44,7 +45,6 @@
   let level = 1;
   let lastTime = 0;
   let spawnTimer = 0;
-  const LEVEL2_TIME_LIMIT = 25;
 
   // Input state
   const keys = { left: false, right: false };
